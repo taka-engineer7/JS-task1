@@ -42,7 +42,7 @@ $(function(){
 
     start1 = setInterval(function(){
       num1 += 1;
-      $("count1").text(num1);
+      $("#count1").text(num1);
     }, 3600000);
 
   });
@@ -55,6 +55,7 @@ $(function(){
     clearInterval(start4);
     clearInterval(start3);
     clearInterval(start2);
+    clearInterval(start1);
   });
 
 
