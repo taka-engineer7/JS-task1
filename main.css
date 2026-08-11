@@ -1,0 +1,21 @@
+.count {
+  display: flex;
+  align-items:baseline;
+}
+
+#count1,
+#count2,
+#count3,
+#count4 {
+  font-size: 50px;
+  padding: 10px;
+}
+
+#btn1,
+#btn2,
+#btn3 {
+  padding: 10px 20px;
+}
+
+
+
