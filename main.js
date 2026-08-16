@@ -1,13 +1,10 @@
-let num4 = 0;
+let timer;
+let starttime;
+let laptime = 0;
+
 let start4;
-
-let num3 = 0;
 let start3;
-
-let num2 = 0;
 let start2;
-
-let num1 = 0;
 let start1;
 
 $(function(){
@@ -16,34 +13,21 @@ $(function(){
     $("#btn2").prop("disabled", false);
     $("#btn3").prop("disabled", true);
 
-    start4 = setInterval(function(){
-      num4 += 1;
-      if(num4 === 10){
-        num4 = 0;
-      }
-      $("#count4").text(num4);
-    },100);
+    starttime = Date.now() - laptime;
+    timer = setInterval(function(){
+      laptime = Date.now() - starttime;
 
-    start3 = setInterval(function(){
-      num3 += 1;
-      if(num3 === 60){
-        num3 = 0;
-      }
-      $("#count3").text(num3);
-    }, 1000);
+      start4 = Math.floor(laptime / 100) % 10;
+      start3 = Math.floor(laptime / 1000) % 60;
+      start2 = Math.floor(laptime / 60000) % 60;
+      start1 = Math.floor(laptime / 3600000);
 
-    start2 = setInterval(function(){
-      num2 += 1;
-      if(num2 === 60){
-        num2 = 0;
-      }
-      $("#count2").text(num2);
-    }, 60000);
+      $("#count4").text(start4)
+      $("#count3").text(start3)
+      $("#count2").text(start2)
+      $("#count1").text(start1)
 
-    start1 = setInterval(function(){
-      num1 += 1;
-      $("#count1").text(num1);
-    }, 3600000);
+    }, 100)
 
   });
 
@@ -52,24 +36,18 @@ $(function(){
     $("#btn1").prop("disabled", false);
     $("#btn2").prop("disabled", true);
     $("#btn3").prop("disabled", false);
-    clearInterval(start4);
-    clearInterval(start3);
-    clearInterval(start2);
-    clearInterval(start1);
+    clearInterval(timer);
   });
 
 
 $("#btn3").on("click", function(){
     $("#btn3").prop("disabled", true);
+    laptime = 0;
 
-    num1 = 0;
-    $("#count1").text(num1);
-    num2 = 0;
-    $("#count2").text(num2);
-    num3 = 0;
-    $("#count3").text(num3);
-    num4 = 0;
-    $("#count4").text(num4);
+    $("#count1").text(0);
+    $("#count2").text(0);
+    $("#count3").text(0);
+    $("#count4").text(0);
 });
 
 });
